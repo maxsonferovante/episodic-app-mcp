@@ -46,7 +46,8 @@ async fn handle_request(req: Request) -> Result<Response<Body>, BoxError> {
 
     let issuer = std::env::var("MCP_OAUTH_ISSUER")
         .unwrap_or_else(|_| "https://episodic-app-web.vercel.app".to_owned());
-    let resource = format!("{}/mcp", resource_url(&host));
+    let resource =
+        std::env::var("MCP_RESOURCE").unwrap_or_else(|_| format!("{}/mcp", resource_url(&host)));
     if req.method() == "OPTIONS" && path == "/mcp" {
         return Ok(cors_response());
     }
