@@ -1,0 +1,25 @@
+[package]
+name = "episodic-app-mcp"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+
+[[bin]]
+name = "bootstrap"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+episodic-services = { git = "https://github.com/maxsonferovante/episodic-app-backend.git", rev = "7717c2f15cc0b0347ff9f7844b651531b3161e8d", package = "episodic-services" }
+http-body-util = "0.1"
+lambda_http = "0.12"
+rmcp = { version = "3.11.0", default-features = false, features = ["macros", "server", "transport-streamable-http-server"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = "1.2"
+shared = { git = "https://github.com/maxsonferovante/episodic-app-backend.git", rev = "7717c2f15cc0b0347ff9f7844b651531b3161e8d", package = "shared" }
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2"
