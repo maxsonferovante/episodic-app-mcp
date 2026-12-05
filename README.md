@@ -37,3 +37,13 @@ identity provider.
 Access tokens last 15 minutes and refresh tokens last 30 days. MCP clients
 refresh access automatically; when the refresh token expires, the user signs
 in again through the same browser flow.
+
+## Related repos
+
+- [episodic-app-web](https://github.com/maxsonferovante/episodic-app-web) — web app and Google OAuth sign-in
+- [episodic-app-backend](https://github.com/maxsonferovante/episodic-app-backend) — shared Rust services and Episodic API
+- [episodic-app-infra-cloud](https://github.com/maxsonferovante/episodic-app-infra-cloud) — AWS infrastructure (Terraform)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
